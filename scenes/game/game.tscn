@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://ni7kcru20y1n"]
+
+[ext_resource type="Script" uid="uid://c7ewlrhkpop3p" path="res://scenes/game/game.gd" id="1_kelw5"]
+[ext_resource type="PackedScene" uid="uid://bh2kwap2b6wbv" path="res://scenes/player/player.tscn" id="1_sul5r"]
+[ext_resource type="Script" uid="uid://dovxov475au56" path="res://scenes/script/wave_manager.gd" id="2_7h61r"]
+[ext_resource type="Texture2D" uid="uid://r6fo3po7d7sc" path="res://assets/sprites/gun/weapon.png" id="3_5i0tg"]
+[ext_resource type="PackedScene" uid="uid://be76mkflyysah" path="res://scenes/ui/hud.tscn" id="4_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://ds8pw3ccpg8v5" path="res://scenes/ui/result_screen.tscn" id="5_lfrn8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_no0cr"]
+size = Vector2(1280, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oaxu3"]
+size = Vector2(1280, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsie5"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cwqmd"]
+size = Vector2(32, 720)
+
+[node name="Game" type="Node2D" unique_id=160186782]
+script = ExtResource("1_kelw5")
+
+[node name="Arena" type="Node2D" parent="." unique_id=1223671946]
+
+[node name="Floor" type="ColorRect" parent="Arena" unique_id=2045465435]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.14117648, 0.15686275, 0.16862746, 1)
+
+[node name="Walls" type="Node2D" parent="Arena" unique_id=976423660]
+
+[node name="TopWall" type="StaticBody2D" parent="Arena/Walls" unique_id=261579715]
+position = Vector2(640, 16)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Walls/TopWall" unique_id=518049286]
+shape = SubResource("RectangleShape2D_no0cr")
+
+[node name="BottomWall" type="StaticBody2D" parent="Arena/Walls" unique_id=121849461]
+position = Vector2(640, 704)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Walls/BottomWall" unique_id=1021036710]
+shape = SubResource("RectangleShape2D_oaxu3")
+
+[node name="LeftWall" type="StaticBody2D" parent="Arena/Walls" unique_id=2052947189]
+position = Vector2(16, 360)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Walls/LeftWall" unique_id=472240348]
+shape = SubResource("RectangleShape2D_xsie5")
+
+[node name="RightWall" type="StaticBody2D" parent="Arena/Walls" unique_id=1331619906]
+position = Vector2(1264, 360)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Walls/RightWall" unique_id=931248299]
+shape = SubResource("RectangleShape2D_cwqmd")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1125019641]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=1194922328]
+
+[node name="Player" parent="." unique_id=2105018767 instance=ExtResource("1_sul5r")]
+position = Vector2(640, 360)
+
+[node name="AimPivot" type="Node2D" parent="Player" unique_id=1433110276]
+
+[node name="Weapon" type="ColorRect" parent="Player/AimPivot" unique_id=1344625585]
+visible = false
+offset_left = 8.0
+offset_top = -4.0
+offset_right = 26.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.72156864, 0.72156864, 0.72156864, 1)
+
+[node name="Muzzle" type="Marker2D" parent="Player/AimPivot" unique_id=1563669987]
+position = Vector2(26, 0)
+
+[node name="Weapon2" type="Sprite2D" parent="Player/AimPivot" unique_id=877292842]
+visible = false
+position = Vector2(8, -4)
+texture = ExtResource("3_5i0tg")
+
+[node name="WaveManager" type="Node" parent="." unique_id=593849187]
+script = ExtResource("2_7h61r")
+
+[node name="HUD" parent="." unique_id=463819696 instance=ExtResource("4_lfrn8")]
+
+[node name="ResultScreen" parent="." unique_id=2003906585 instance=ExtResource("5_lfrn8")]

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://be76mkflyysah"]
+
+[ext_resource type="Script" uid="uid://co4drcwtg803b" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
+
+[node name="HUD" type="CanvasLayer" unique_id=463819696]
+script = ExtResource("1_0mwgc")
+
+[node name="Interface" type="Control" parent="." unique_id=1812650437]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthLabel" type="Label" parent="Interface" unique_id=428005064]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 42.0
+offset_right = 288.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 22
+text = "Vida: 5/5"
+
+[node name="WaveLabel" type="Label" parent="Interface" unique_id=1206352458]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 42.0
+offset_right = 1232.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 22
+text = "ONDA: 1/5"
+horizontal_alignment = 2
+
+[node name="EnemiesLabel" type="Label" parent="Interface" unique_id=35446568]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 76.0
+offset_right = 1232.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 22
+text = "INFECTADOS: 4"
+horizontal_alignment = 2
+
+[node name="CountdownLabel" type="Label" parent="Interface" unique_id=156276889]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 328.0
+offset_right = 960.0
+offset_bottom = 392.0
+theme_override_font_sizes/font_size = 32
+text = "PRÓXIMA ONDA EM: 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Interface" unique_id=1123318825]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 80.0
+offset_right = 248.0
+offset_bottom = 107.0
+mouse_filter = 2
+max_value = 5.0
+step = 1.0
+value = 5.0
+show_percentage = false
